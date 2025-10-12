@@ -90,6 +90,7 @@ export const experienceData = [
 export const projectsData = [
   {
     id: "hotel-booking",
+    href: "https://bookingsuite.netlify.app/",
     title: "Hotel Booking App",
     description: "A comprehensive full-stack hotel booking platform built with React and Node.js. Features real-time room availability, secure user authentication, dynamic pricing, booking management, and complete payment workflow for seamless guest experiences.",
     tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
