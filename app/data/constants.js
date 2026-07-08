@@ -95,19 +95,19 @@ export const projectsData = [
     description: "A comprehensive full-stack hotel booking platform built with React and Node.js. Features real-time room availability, secure user authentication, dynamic pricing, booking management, and complete payment workflow for seamless guest experiences.",
     tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
   },
-  {
-    id: "salon-scheduler",
-    href: "https://salon-appointment-scheduler.vercel.app/",
-    title: "Salon Appointment Scheduler",
-    description: "Professional salon booking system designed to streamline appointment scheduling. Features date/time selection, service booking, user authentication, real-time updates, and automated notifications built with Next.js and Firebase for enhanced efficiency and customer satisfaction.",
-    tags: ["#NextJS", "#Firebase", "#React", "#BookingApp"]
-  },
-  {
-    id: "cake-ordering",
-    title: "Cake Ordering App", 
-    description: "Elegant e-commerce solution for custom cake ordering. Browse catalog, customize orders, secure checkout, and order tracking. Built with React and Node.js to deliver convenience and seamless ordering experience for special occasions.",
-    tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
-  },
+  // {
+  //   id: "salon-scheduler",
+  //   href: "https://salon-appointment-scheduler.vercel.app/",
+  //   title: "Salon Appointment Scheduler",
+  //   description: "Professional salon booking system designed to streamline appointment scheduling. Features date/time selection, service booking, user authentication, real-time updates, and automated notifications built with Next.js and Firebase for enhanced efficiency and customer satisfaction.",
+  //   tags: ["#NextJS", "#Firebase", "#React", "#BookingApp"]
+  // },
+  // {
+  //   id: "cake-ordering",
+  //   title: "Cake Ordering App", 
+  //   description: "Elegant e-commerce solution for custom cake ordering. Browse catalog, customize orders, secure checkout, and order tracking. Built with React and Node.js to deliver convenience and seamless ordering experience for special occasions.",
+  //   tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
+  // },
   {
     id: "meeting-room-booking",
     title: "Meeting Room Booking System",
