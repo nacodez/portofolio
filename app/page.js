@@ -101,9 +101,9 @@ const useCountUp = (end, duration = 2000) => {
 export default function Home() {
   const [darkMode, setDarkMode] = useState(true);
   
-  const [yearsCount, yearsRef] = useCountUp(7);
+  const [yearsCount, yearsRef] = useCountUp(8);
   const [projectsCount, projectsRef] = useCountUp(25);
-  const [performanceCount, performanceRef] = useCountUp(30);
+  const [performanceCount, performanceRef] = useCountUp(40);
   
   const [skillsVisible, skillsRef] = useScrollAnimation();
   const [experienceVisible, experienceRef] = useScrollAnimation();
@@ -174,10 +174,8 @@ export default function Home() {
 
   const projectImages = {
     'hotel-booking': booking,
-    'salon-scheduler': cuttinghair,
+    'news-aggregator': meetingRoom,
     'cake-ordering': cakeshop,
-    'meeting-room-booking': meetingRoom,
-    'employee-dashboard': employeeDashboard
   };
   return (
     <div className={darkMode ? "dark" : ""}>
@@ -247,7 +245,7 @@ export default function Home() {
                 count={yearsCount}
                 suffix="+"
                 title="Years Experience"
-                description="Full-stack development expertise"
+                description="Frontend development expertise"
                 cardRef={yearsRef}
               />
               
@@ -539,7 +537,7 @@ export default function Home() {
             
             <div className="border-t border-gray-700 mt-8 pt-8 text-center">
               <p className="text-gray-400">
-                © 2024 {personalInfo.name}. Built with Next.js & Tailwind CSS
+                © 2025 {personalInfo.name}. Built with Next.js & Tailwind CSS
               </p>
             </div>
           </div>

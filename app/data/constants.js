@@ -13,34 +13,29 @@ export const frontEndSkills = [
 ];
 
 export const backEndSkills = [
-  "NodeJS",
-  "ExpressJS", 
+  "Node.js",
   "RESTful APIs",
-  "GraphQL",
-  "Firebase",
-  "MongoDB",
-  "Database Design",
-  "Authentication/Authorization",
-  "API Development"
+  "Firebase / Firestore",
+  "JWT Authentication",
+  "Next.js API Routes",
+  "RTK Query",
+  "API Integration"
 ];
 
 export const toolsDevOps = [
   "Git & GitHub",
-  "Docker",
-  "CI/CD Pipelines", 
-  "AWS/Azure",
-  "Webpack",
-  "NPM/Yarn",
+  "CI/CD Pipelines",
+  "NPM Package Development",
+  "Webpack / Vite",
+  "Vercel / Netlify",
   "VS Code",
   "Postman"
 ];
 
 export const databases = [
+  "Firebase Firestore",
   "MongoDB",
   "MySQL",
-  "PostgreSQL", 
-  "Redis",
-  "Firebase Firestore",
   "Database Optimization",
   "Query Performance"
 ];
@@ -92,33 +87,22 @@ export const projectsData = [
     id: "hotel-booking",
     href: "https://bookingsuite.netlify.app/",
     title: "Hotel Booking App",
-    description: "A comprehensive full-stack hotel booking platform built with React and Node.js. Features real-time room availability, secure user authentication, dynamic pricing, booking management, and complete payment workflow for seamless guest experiences.",
-    tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
-  },
-  // {
-  //   id: "salon-scheduler",
-  //   href: "https://salon-appointment-scheduler.vercel.app/",
-  //   title: "Salon Appointment Scheduler",
-  //   description: "Professional salon booking system designed to streamline appointment scheduling. Features date/time selection, service booking, user authentication, real-time updates, and automated notifications built with Next.js and Firebase for enhanced efficiency and customer satisfaction.",
-  //   tags: ["#NextJS", "#Firebase", "#React", "#BookingApp"]
-  // },
-  // {
-  //   id: "cake-ordering",
-  //   title: "Cake Ordering App", 
-  //   description: "Elegant e-commerce solution for custom cake ordering. Browse catalog, customize orders, secure checkout, and order tracking. Built with React and Node.js to deliver convenience and seamless ordering experience for special occasions.",
-  //   tags: ["#React", "#NodeJS", "#MongoDB", "#ExpressJS"]
-  // },
-  {
-    id: "meeting-room-booking",
-    title: "Meeting Room Booking System",
-    description: "Enterprise-grade meeting room management system with interactive calendar, real-time availability checking, automated email notifications, and comprehensive admin panel. Built with React Calendar, Express.js, and PostgreSQL for efficient workspace management.",
-    tags: ["#React", "#ExpressJS", "#PostgreSQL", "#Calendar"]
+    description: "A hotel booking platform built with React featuring real-time room availability, secure user authentication, dynamic pricing, and a complete booking management flow.",
+    tags: ["#React", "#JavaScript", "#Firebase", "#Booking"]
   },
   {
-    id: "employee-dashboard",
-    title: "Employee Dashboard with Analytics",
-    description: "Comprehensive employee management platform featuring performance analytics, statistics tracking, leave management, and detailed reporting. Built with Next.js, Node.js, PostgreSQL, and Redis caching for optimal performance and data insights.",
-    tags: ["#NextJS", "#NodeJS", "#PostgreSQL", "#Redis"]
+    id: "news-aggregator",
+    href: "https://github.com/nacodez/news-aggregator",
+    title: "News Aggregator",
+    description: "TypeScript web application that pulls articles from multiple news sources and presents them in a clean, readable format. Built with Next.js and REST API integration.",
+    tags: ["#TypeScript", "#NextJS", "#React", "#REST API"]
+  },
+  {
+    id: "cake-ordering",
+    href: "https://github.com/nacodez/ecommerce-production",
+    title: "Cake Ordering Platform",
+    description: "Production e-commerce platform built for a real client — Cakes n' Sprinkles. Features product browsing, custom order management, and a complete checkout experience.",
+    tags: ["#React", "#JavaScript", "#E-commerce", "#Client Work"]
   }
 ];
 
@@ -147,9 +131,9 @@ export const socialLinks = [
 // Personal information
 export const personalInfo = {
   name: "Nazik Nassar",
-  title: "Web Application Developer", 
-  subtitle: "Senior Full-Stack Developer specializing in React, Node.js, and modern web technologies.",
+  title: "Senior Frontend Developer — React & Next.js",
+  subtitle: "Building scalable frontend systems with React, Next.js, and TypeScript.",
   location: "Dubai, UAE",
-  experience: "7+ Years Experience",
-  description: "Proven track record of building scalable enterprise applications, optimizing performance, and leading development teams. Passionate about creating exceptional user experiences and implementing cutting-edge solutions."
+  experience: "8+ Years Experience",
+  description: "Currently at Westay building a luxury B2C & B2B travel platform — shipped internal NPM design-system packages, implemented ISR/CSR hybrid rendering, and delivered English/Arabic RTL internationalisation. Previously delivered enterprise banking, insurance, and payroll systems across Sri Lanka and international markets."
 };
