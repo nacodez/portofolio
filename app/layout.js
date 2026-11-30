@@ -3,45 +3,58 @@ import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const siteUrl = "https://portfolio.nazikdigital.workers.dev";
+const title = "Nazik Nassar | Senior Full-Stack Developer in Dubai — React & Next.js";
+const shortTitle = "Nazik Nassar | Senior Full-Stack Developer in Dubai";
+const shortDescription = "Senior Full-Stack Developer with 8+ years building enterprise web apps. React, Next.js, TypeScript, Node.js. Based in Dubai, UAE.";
+
 export const metadata = {
-  title: "Nazik Nassar - Senior Full-Stack Developer | React & Node.js Expert",
-  description: "Senior Full-Stack Developer with 7+ years experience in React, Node.js, TypeScript, and modern web technologies. Based in Dubai, UAE. Specialized in enterprise applications and performance optimization.",
-  keywords: "Full-Stack Developer, React Developer, Node.js, TypeScript, JavaScript, Web Development, Dubai Developer, Frontend, Backend, Enterprise Applications",
-  author: "Nazik Nassar",
-  viewport: "width=device-width, initial-scale=1",
-  robots: "index, follow",
+  metadataBase: new URL(siteUrl),
+  title,
+  description: "Senior Full-Stack Developer based in Dubai with 8+ years building enterprise web applications. Expert in React, Next.js, TypeScript and Node.js. Available for freelance and full-time roles in UAE.",
+  keywords: [
+    "Full Stack Developer Dubai", "React Developer Dubai", "Next.js Developer UAE",
+    "Senior Frontend Developer Dubai", "TypeScript Developer Dubai", "Node.js Developer UAE",
+    "Freelance Web Developer Dubai", "Hire Developer Dubai", "Nazik Nassar",
+    "Web Application Developer", "JavaScript Engineer Dubai", "Sitecore Developer"
+  ],
+  authors: [{ name: "Nazik Nassar", url: siteUrl }],
+  creator: "Nazik Nassar",
+  publisher: "Nazik Nassar",
+  alternates: { canonical: siteUrl },
+  icons: { icon: { url: "/favicon.jpeg", type: "image/jpeg", sizes: "32x32" } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: "Nazik Nassar - Senior Full-Stack Developer",
-    description: "Senior Full-Stack Developer with 7+ years experience in React, Node.js, and modern web technologies. Based in Dubai, UAE.",
-    type: "website",
+    title: shortTitle,
+    description: shortDescription,
+    url: siteUrl,
+    siteName: "Nazik Nassar — Portfolio",
     locale: "en_US",
-    url: "https://your-domain.com",
-    siteName: "Nazik Nassar Portfolio",
-    images: [
-      {
-        url: "/favicon.png",
-        width: 1200,
-        height: 630,
-        alt: "Nazik Nassar - Full-Stack Developer",
-      },
-    ],
+    type: "website",
+    images: [{ url: "/favicon.png", width: 1200, height: 630, alt: "Nazik Nassar — Senior Full-Stack Developer in Dubai" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nazik Nassar - Senior Full-Stack Developer",
-    description: "Senior Full-Stack Developer with 7+ years experience in React, Node.js, and modern web technologies.",
+    title: shortTitle,
+    description: shortDescription,
     images: ["/favicon.png"],
   },
 };
 
-export default function RootLayout({ children }) {
-  const structuredData = {
+const structuredData = [
+  {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Nazik Nassar",
     "jobTitle": "Senior Full-Stack Developer",
-    "description": "Senior Full-Stack Developer with 7+ years experience in React, Node.js, TypeScript, and modern web technologies.",
-    "url": "https://your-domain.com",
+    "description": "Senior Full-Stack Developer with 8+ years building enterprise web applications using React, Next.js, TypeScript and Node.js.",
+    "url": "https://portfolio.nazikdigital.workers.dev",
+    "image": "https://portfolio.nazikdigital.workers.dev/favicon.png",
+    "email": "naziknassar@gmail.com",
     "sameAs": [
       "https://www.linkedin.com/in/nazik-nassar-514a7baa/",
       "https://github.com/Nacodez"
@@ -49,31 +62,64 @@ export default function RootLayout({ children }) {
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Dubai",
-      "addressCountry": "UAE"
+      "addressCountry": "AE"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Westay",
+      "url": "https://www.westayuae.com"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Bedfordshire",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      }
+    },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Sitecore XM Cloud Developer Certification",
+      "credentialCategory": "Professional Certification"
     },
     "knowsAbout": [
       "React",
-      "Node.js",
+      "Next.js",
       "TypeScript",
       "JavaScript",
-      "Next.js",
+      "Node.js",
+      "Sitecore XM Cloud",
       "MongoDB",
-      "Express.js",
-      "Full-Stack Development",
-      "Web Development"
+      "Firebase",
+      "Full-Stack Web Development",
+      "Performance Optimization",
+      "Enterprise Applications"
     ]
-  };
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Nazik Nassar — Portfolio",
+    "url": "https://portfolio.nazikdigital.workers.dev",
+    "description": "Portfolio of Nazik Nassar, Senior Full-Stack Developer based in Dubai.",
+    "author": {
+      "@type": "Person",
+      "name": "Nazik Nassar"
+    }
+  }
+];
 
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" sizes="32x32" href="/favicon.jpeg" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
-          }}
-        />
+        {structuredData.map((data) => (
+          <script
+            key={data["@type"]}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+          />
+        ))}
       </head>
       <body className={inter.className}>{children}</body>
     </html>

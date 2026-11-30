@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import Resume from "./resume/Resume_Nazik.pdf";
 
 import SkillCard from "./components/common/SkillCard";
-import ExperienceCard from "./components/common/ExperienceCard";
+import ExperienceTimeline from "./components/common/ExperienceTimeline";
 import ProjectCard from "./components/common/ProjectCard";
 import StatCard from "./components/common/StatCard";
 
@@ -27,9 +27,8 @@ import design from "../public/frontend-development.png";
 import code from "../public/backend.png";
 import cakeshop from "../public/cakeshop.jpg";
 import booking from "../public/booking.jpg";
-import cuttinghair from "../public/cutting-hair.jpg";
 import meetingRoom from "../public/meeting-room.jpg";
-import employeeDashboard from "../public/employee-dashboard.jpg";
+import flightBooking from "../public/flight-booking.jpg";
 import barakahfi from "../public/barakahfi.jpg";
 
 const useScrollAnimation = () => {
@@ -133,10 +132,11 @@ export default function Home() {
     setSubmitStatus('');
     
     try {
-      const response = await fetch('/api/send-email', {
+      const response = await fetch('https://formspree.io/f/xnpaqvnw', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify(formData),
       });
@@ -149,7 +149,7 @@ export default function Home() {
         
         setTimeout(() => setSubmitStatus(''), 7000);
       } else {
-        setSubmitStatus(`Error: ${data.error || 'Failed to send message. Please try again.'}`);
+        setSubmitStatus(`Error: ${data.errors?.[0]?.message || 'Failed to send message. Please try again.'}`);
         
         setTimeout(() => setSubmitStatus(''), 5000);
       }
@@ -175,6 +175,7 @@ export default function Home() {
 
   const projectImages = {
     'barakahfi': barakahfi,
+    'flight-booking': flightBooking,
     'hotel-booking': booking,
     'news-aggregator': meetingRoom,
     'cake-ordering': cakeshop,
@@ -184,7 +185,7 @@ export default function Home() {
       <main className="bg-white px-10 md:px-20 lg:px-40 dark:bg-gray-900">
         <section className="min-h-screen text-center py-10">
           <nav className="py-10 mb-12 flex justify-between">
-            <h1 className="text-xl dark:text-white">Nacodez</h1>
+            <h1 className="text-xl dark:text-white">NazikDigital</h1>
             <ul className="flex items-center">
               <li>
                 <BsFillMoonStarsFill
@@ -194,21 +195,12 @@ export default function Home() {
                   className=" cursor-pointer text-2xl dark:text-white"
                 />
               </li>
-              <li>
-                <a
-                  className=" bg-gradient-to-r from-cyan-500 to-teal-500 px-4 py-2 rounded-md ml-8"
-                  href={Resume}
-                  target="_blank"
-                >
-                  Resume
-                </a>
-              </li>
             </ul>
           </nav>
           <div className=" text-center p-10 dark:text-white">
-            <h2 className=" text-5xl py-2 text-teal-600 font-medium md:text-6xl">
+            <h1 className=" text-5xl py-2 text-teal-600 font-medium md:text-6xl">
               {personalInfo.name}
-            </h2>
+            </h1>
             <h3 className=" text-2xl py-2 md:text-3xl">{personalInfo.title}</h3>
             <p className="text-lg py-2 text-gray-600 dark:text-gray-300">
               {personalInfo.location} | {personalInfo.experience}
@@ -228,6 +220,24 @@ export default function Home() {
                 {social.icon === 'AiFillLinkedin' ? <AiFillLinkedin /> : <AiFillGithub />}
               </a>
             ))}
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 pb-2">
+            <a
+              href={Resume}
+              download="Nazik_Nassar_CV.pdf"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg text-white font-semibold text-base bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition-all duration-200 hover:scale-105"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download CV
+            </a>
+            <span
+              onClick={() => scrollToSection('contact')}
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-semibold text-base border-2 border-teal-500 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 cursor-pointer transition-all duration-200 hover:scale-105"
+            >
+              Get In Touch
+            </span>
           </div>
         </section>
         
@@ -270,7 +280,7 @@ export default function Home() {
           </div>
         </section>
         
-        <section id="skills" ref={skillsRef} className={`transition-all duration-1000 ${skillsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <section id="skills" ref={skillsRef} className={`pt-16 transition-all duration-1000 ${skillsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center">
             <h3 className="text-3xl py-1 dark:text-white">Technical Skills</h3>
             <p className="text-md py-2 leading-8 text-gray-800 dark:text-white">
@@ -324,21 +334,15 @@ export default function Home() {
           </div>
         </section>
         <section id="experience" ref={experienceRef} className={`py-10 transition-all duration-1000 ${experienceVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="text-center">
+          <div className="text-center mb-10">
             <h3 className="text-3xl py-1 dark:text-white">Professional Experience</h3>
-            <p className="text-md py-2 leading-8 text-gray-800 dark:text-white max-w-4xl mx-auto">
-              7+ years of progressive experience in web development, specializing in enterprise solutions
-              and modern technologies.
+            <p className="text-md py-2 leading-8 text-gray-800 dark:text-gray-300 max-w-2xl mx-auto">
+              8 years of progressive experience building enterprise and consumer products across travel,
+              fintech, and e-commerce.
             </p>
           </div>
-          <div className="max-w-4xl mx-auto mt-8 grid md:grid-cols-3 gap-6">
-            {experienceData.map((experience, index) => (
-              <ExperienceCard
-                key={index}
-                title={experience.title}
-                items={experience.items}
-              />
-            ))}
+          <div className="max-w-3xl mx-auto">
+            <ExperienceTimeline experiences={experienceData} />
           </div>
         </section>
 
@@ -352,8 +356,22 @@ export default function Home() {
             </p>
           </div>
           <div className="py-10">
-            <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto justify-items-center">
-              {projectsData.map((project) => (
+            {/* First row */}
+            <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-10 mb-10 justify-center">
+              {projectsData.slice(0, 3).map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  href={project.href}
+                  image={projectImages[project.id]}
+                  title={project.title}
+                  description={project.description}
+                  tags={project.tags}
+                />
+              ))}
+            </div>
+            {/* Second row, centred */}
+            <div className="grid lg:grid-cols-2 gap-10 max-w-4xl mx-auto">
+              {projectsData.slice(3, 5).map((project) => (
                 <ProjectCard
                   key={project.id}
                   href={project.href}
@@ -368,7 +386,7 @@ export default function Home() {
         </section>
 
         <section id="contact" ref={contactRef} className={`py-20 bg-gray-50 dark:bg-gray-900 transition-all duration-1000 ${contactVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="max-w-4xl mx-auto px-10 md:px-20 lg:px-40">
+          <div className="max-w-4xl mx-auto px-0 md:px-8">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
                 Let&apos;s Work Together
@@ -460,7 +478,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
+                    className="w-full md:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
                   >
                     {isSubmitting ? (
                       <>

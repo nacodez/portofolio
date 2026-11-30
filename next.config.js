@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
-
 module.exports = {
+    // A one-page static site: build to ./out and serve it as Cloudflare static assets.
+    output: 'export',
+    images: { unoptimized: true },
 
     webpack: (config) => {
         config.module.rules.push({

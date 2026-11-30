@@ -11,7 +11,7 @@ export default function ProjectCard({
   className = "" 
 }) {
   const CardContent = () => (
-    <div className={`max-w-sm rounded overflow-hidden shadow-lg basis-1/3 flex-1 bg-white dark:bg-gray-800 ${className}`}>
+    <div className={`max-w-sm rounded overflow-hidden shadow-lg basis-1/3 flex-1 flex flex-col bg-white dark:bg-gray-800 ${className}`}>
       <div className="h-64">
         <Image
           className="w-full h-full object-cover"
@@ -19,11 +19,11 @@ export default function ProjectCard({
           alt={title}
         />
       </div>
-      <div className="px-6 py-4">
+      <div className="px-6 py-4 flex-1">
         <div className="font-bold text-xl mb-2 dark:text-white">
           {title}
         </div>
-        <p className="text-gray-700 dark:text-gray-300 text-base">
+        <p className="text-gray-700 dark:text-gray-300 text-base line-clamp-4">
           {description}
         </p>
       </div>
