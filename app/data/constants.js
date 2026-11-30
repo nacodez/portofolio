@@ -84,6 +84,13 @@ export const experienceData = [
 // Project data
 export const projectsData = [
   {
+    id: "barakahfi",
+    href: "https://barakahfi.nazikdigital.workers.dev/",
+    title: "BarakahFi",
+    description: "Sharia-compliant personal finance app with a halal stock screener, zakat calculator, budgets and portfolio tracking. Live frontend preview; sign-in arrives with the API deployment.",
+    tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
+  },
+  {
     id: "hotel-booking",
     href: "https://bookingsuite.netlify.app/",
     title: "Hotel Booking App",

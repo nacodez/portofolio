@@ -30,6 +30,7 @@ import booking from "../public/booking.jpg";
 import cuttinghair from "../public/cutting-hair.jpg";
 import meetingRoom from "../public/meeting-room.jpg";
 import employeeDashboard from "../public/employee-dashboard.jpg";
+import barakahfi from "../public/barakahfi.jpg";
 
 const useScrollAnimation = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -173,6 +174,7 @@ export default function Home() {
   };
 
   const projectImages = {
+    'barakahfi': barakahfi,
     'hotel-booking': booking,
     'news-aggregator': meetingRoom,
     'cake-ordering': cakeshop,
@@ -350,23 +352,8 @@ export default function Home() {
             </p>
           </div>
           <div className="py-10">
-            {/* First row - 3 projects */}
-            <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-10 mb-10 justify-center">
-              {projectsData.slice(0, 3).map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  href={project.href}
-                  image={projectImages[project.id]}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.tags}
-                />
-              ))}
-            </div>
-            
-            {/* Second row - 2 projects centered */}
-            <div className="grid lg:grid-cols-2 gap-10 max-w-4xl mx-auto">
-              {projectsData.slice(3, 5).map((project) => (
+            <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto justify-items-center">
+              {projectsData.map((project) => (
                 <ProjectCard
                   key={project.id}
                   href={project.href}
