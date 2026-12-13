@@ -22,7 +22,6 @@ export const metadata = {
   creator: "Nazik Nassar",
   publisher: "Nazik Nassar",
   alternates: { canonical: siteUrl },
-  icons: { icon: { url: "/favicon.jpeg", type: "image/jpeg", sizes: "32x32" } },
   robots: {
     index: true,
     follow: true,
