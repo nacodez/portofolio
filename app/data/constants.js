@@ -126,7 +126,7 @@ export const projectsData = [
   {
     id: "barakahfi",
     image: barakahfi,
-    href: "https://barakahfi.nazikdigital.workers.dev/",
+    href: "https://barakahfi.nazikdigital.com/",
     title: "BarakahFi",
     description: "Built solo, end to end, so people can screen stocks for Sharia compliance, work out zakat and track budgets in one place, with live market prices. NestJS API, PostgreSQL, Docker and CI, deployed on Render and Cloudflare.",
     tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
