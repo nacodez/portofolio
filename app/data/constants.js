@@ -111,7 +111,7 @@ export const projectsData = [
     id: "barakahfi",
     href: "https://barakahfi.nazikdigital.workers.dev/",
     title: "BarakahFi",
-    description: "Sharia-compliant finance app: halal stock screener, zakat calculator and budgets. Frontend preview; sign-in coming soon.",
+    description: "Sharia-compliant finance app: halal stock screener, zakat calculator, portfolio tracking and budgets. Personal finance that respects your faith, with live market prices",
     tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
   },
   {
