@@ -1,3 +1,5 @@
+import { t } from "../../i18n";
+
 export default function ExperienceTimeline({ experiences }) {
   return (
     <div className="relative">
@@ -11,13 +13,13 @@ export default function ExperienceTimeline({ experiences }) {
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 border border-gray-100 dark:border-gray-700">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                 <div>
-                  <h4 className="text-xl font-bold text-gray-900 dark:text-white">{experience.role}</h4>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">{experience.role}</h3>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-teal-600 dark:text-teal-400 font-semibold text-sm">{experience.company}</span>
                     {experience.current && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300">
                         <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-                        Current
+                        {t("experience.current")}
                       </span>
                     )}
                   </div>

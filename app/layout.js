@@ -1,26 +1,20 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
+import { personalInfo, profile, siteUrl, socialLinks } from "./data/constants";
+import { t } from "./i18n";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const siteUrl = "https://portfolio.nazikdigital.workers.dev";
-const title = "Nazik Nassar | Senior Full-Stack Developer in Dubai — React & Next.js";
-const shortTitle = "Nazik Nassar | Senior Full-Stack Developer in Dubai";
-const shortDescription = "Senior Full-Stack Developer with 8+ years building enterprise web apps. React, Next.js, TypeScript, Node.js. Based in Dubai, UAE.";
+const OG_IMAGE = "/og-image.png";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description: "Senior Full-Stack Developer based in Dubai with 8+ years building enterprise web applications. Expert in React, Next.js, TypeScript and Node.js. Available for freelance and full-time roles in UAE.",
-  keywords: [
-    "Full Stack Developer Dubai", "React Developer Dubai", "Next.js Developer UAE",
-    "Senior Frontend Developer Dubai", "TypeScript Developer Dubai", "Node.js Developer UAE",
-    "Freelance Web Developer Dubai", "Hire Developer Dubai", "Nazik Nassar",
-    "Web Application Developer", "JavaScript Engineer Dubai", "Sitecore Developer"
-  ],
-  authors: [{ name: "Nazik Nassar", url: siteUrl }],
-  creator: "Nazik Nassar",
-  publisher: "Nazik Nassar",
+  title: t("meta.title"),
+  description: t("meta.description"),
+  keywords: t("meta.keywords"),
+  authors: [{ name: personalInfo.name, url: siteUrl }],
+  creator: personalInfo.name,
+  publisher: personalInfo.name,
   alternates: { canonical: siteUrl },
   robots: {
     index: true,
@@ -28,19 +22,19 @@ export const metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
-    title: shortTitle,
-    description: shortDescription,
+    title: t("meta.shortTitle"),
+    description: t("meta.shortDescription"),
     url: siteUrl,
-    siteName: "Nazik Nassar — Portfolio",
+    siteName: t("meta.siteName"),
     locale: "en_US",
     type: "website",
-    images: [{ url: "/favicon.png", width: 1200, height: 630, alt: "Nazik Nassar — Senior Full-Stack Developer in Dubai" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: t("meta.imageAlt") }],
   },
   twitter: {
     card: "summary_large_image",
-    title: shortTitle,
-    description: shortDescription,
-    images: ["/favicon.png"],
+    title: t("meta.shortTitle"),
+    description: t("meta.shortDescription"),
+    images: [OG_IMAGE],
   },
 };
 
@@ -48,64 +42,39 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Nazik Nassar",
-    "jobTitle": "Senior Full-Stack Developer",
-    "description": "Senior Full-Stack Developer with 8+ years building enterprise web applications using React, Next.js, TypeScript and Node.js.",
-    "url": "https://portfolio.nazikdigital.workers.dev",
-    "image": "https://portfolio.nazikdigital.workers.dev/favicon.png",
-    "email": "naziknassar@gmail.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/nazik-nassar-514a7baa/",
-      "https://github.com/Nacodez"
-    ],
-    "address": {
+    name: personalInfo.name,
+    jobTitle: t("meta.jobTitle"),
+    description: t("meta.personDescription"),
+    url: siteUrl,
+    image: `${siteUrl}${OG_IMAGE}`,
+    email: personalInfo.email,
+    sameAs: socialLinks.map(({ href }) => href),
+    address: {
       "@type": "PostalAddress",
-      "addressLocality": "Dubai",
-      "addressCountry": "AE"
+      addressLocality: profile.address.city,
+      addressCountry: profile.address.country,
     },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Westay",
-      "url": "https://www.westayuae.com"
-    },
-    "alumniOf": {
+    worksFor: { "@type": "Organization", ...profile.employer },
+    alumniOf: {
       "@type": "CollegeOrUniversity",
-      "name": "University of Bedfordshire",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "GB"
-      }
+      name: profile.university.name,
+      address: { "@type": "PostalAddress", addressCountry: profile.university.country },
     },
-    "hasCredential": {
+    hasCredential: {
       "@type": "EducationalOccupationalCredential",
-      "name": "Sitecore XM Cloud Developer Certification",
-      "credentialCategory": "Professional Certification"
+      name: profile.certification,
+      credentialCategory: "Professional Certification",
     },
-    "knowsAbout": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "Sitecore XM Cloud",
-      "MongoDB",
-      "Firebase",
-      "Full-Stack Web Development",
-      "Performance Optimization",
-      "Enterprise Applications"
-    ]
+    knowsAbout: profile.knowsAbout,
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Nazik Nassar — Portfolio",
-    "url": "https://portfolio.nazikdigital.workers.dev",
-    "description": "Portfolio of Nazik Nassar, Senior Full-Stack Developer based in Dubai.",
-    "author": {
-      "@type": "Person",
-      "name": "Nazik Nassar"
-    }
-  }
+    name: t("meta.siteName"),
+    url: siteUrl,
+    description: t("meta.siteDescription"),
+    author: { "@type": "Person", name: personalInfo.name },
+  },
 ];
 
 export default function RootLayout({ children }) {

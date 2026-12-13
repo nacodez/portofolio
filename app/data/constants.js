@@ -1,5 +1,21 @@
+import design from "../../public/frontend-development.png";
+import code from "../../public/backend.png";
+import cakeshop from "../../public/cakeshop.jpg";
+import booking from "../../public/booking.jpg";
+import meetingRoom from "../../public/meeting-room.jpg";
+import flightBooking from "../../public/flight-booking.jpg";
+import barakahfi from "../../public/barakahfi.jpg";
+
+export const siteUrl = "https://portfolio.nazikdigital.workers.dev";
+export const cvFileName = "Nazik_Nassar_CV.pdf";
+
+// Formspree endpoint for the contact form (public by design, it only accepts submissions).
+export const contactFormUrl = "https://formspree.io/f/xnpaqvnw";
+
+export const YEARS_EXPERIENCE = 8;
+
 // Skills data
-export const frontEndSkills = [
+const frontEndSkills = [
   "React",
   "JavaScript", 
   "TypeScript",
@@ -12,7 +28,7 @@ export const frontEndSkills = [
   "Testing (Jest)"
 ];
 
-export const backEndSkills = [
+const backEndSkills = [
   "Node.js",
   "RESTful APIs",
   "Firebase / Firestore",
@@ -22,7 +38,7 @@ export const backEndSkills = [
   "API Integration"
 ];
 
-export const toolsDevOps = [
+const toolsDevOps = [
   "Git & GitHub",
   "CI/CD Pipelines",
   "NPM Package Development",
@@ -55,7 +71,7 @@ export const experienceData = [
   {
     company: "Westay",
     role: "Senior Software Engineer",
-    period: "Nov 2025 – Present",
+    period: "Nov 2025 to Present",
     location: "Dubai, UAE",
     current: true,
     highlights: [
@@ -68,7 +84,7 @@ export const experienceData = [
   {
     company: "IGT1 Lanka",
     role: "Senior Software Engineer",
-    period: "Jan 2025 – Nov 2025",
+    period: "Jan 2025 to Nov 2025",
     location: "Sri Lanka",
     current: false,
     highlights: [
@@ -80,7 +96,7 @@ export const experienceData = [
   {
     company: "Virtusa",
     role: "Senior Software Engineer",
-    period: "Dec 2022 – Jan 2025",
+    period: "Dec 2022 to Jan 2025",
     location: "Sri Lanka",
     current: false,
     highlights: [
@@ -93,7 +109,7 @@ export const experienceData = [
   {
     company: "Kerk Solutions",
     role: "Software Engineer",
-    period: "Apr 2018 – Dec 2022",
+    period: "Apr 2018 to Dec 2022",
     location: "Sri Lanka",
     current: false,
     highlights: [
@@ -109,69 +125,89 @@ export const experienceData = [
 export const projectsData = [
   {
     id: "barakahfi",
+    image: barakahfi,
     href: "https://barakahfi.nazikdigital.workers.dev/",
     title: "BarakahFi",
-    description: "Sharia-compliant finance app: halal stock screener, zakat calculator, portfolio tracking and budgets. Personal finance that respects your faith, with live market prices",
+    description: "Built solo, end to end, so people can screen stocks for Sharia compliance, work out zakat and track budgets in one place, with live market prices. NestJS API, PostgreSQL, Docker and CI, deployed on Render and Cloudflare.",
     tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
   },
   {
     id: "flight-booking",
+    image: flightBooking,
     href: "https://flight-booking-app.nazikdigital.workers.dev",
     title: "SkyBook Flight Booking Platform",
-    description: "Built this to show what I can bring to aviation tech, and it's not far from what I've already shipped at previous clients. Runs on the Duffel API sandbox with real flight data and real airline codes, the same backend powering live bookings for Emirates, Etihad, flydubai and hundreds of other carriers worldwide. React 18 and TypeScript on the frontend, Node.js with Express on the backend, full booking flow with seat selection, multi-passenger support and PDF e-ticket download.",
+    description: "A full booking flow on real airline data from the Duffel API sandbox: search, seat selection, multi-passenger bookings and a PDF e-ticket. The same backend powers live bookings for carriers like Emirates, Etihad and flydubai. React, TypeScript, Node.js and Express.",
     tags: ["#React", "#TypeScript", "#Node.js", "#Duffel API", "#Full-Stack"]
   },
   {
     id: "hotel-booking",
+    image: booking,
     href: "https://bookingsuite.netlify.app/",
     title: "Hotel Booking App",
-    description: "A hotel booking platform built with React featuring real-time room availability, secure user authentication, dynamic pricing, and a complete booking management flow.",
+    description: "Guests see live room availability and prices that change with their dates, then sign in securely and manage their bookings in one flow. Built with React and Firebase.",
     tags: ["#React", "#JavaScript", "#Firebase", "#Booking"]
   },
   {
     id: "news-aggregator",
+    image: meetingRoom,
     href: "https://github.com/nacodez/news-aggregator",
     title: "News Aggregator",
-    description: "TypeScript web application that pulls articles from multiple news sources and presents them in a clean, readable format. Built with Next.js and REST API integration.",
+    description: "Readers get articles from several news sources in one clean feed, so they do not have to visit each site. Built with Next.js, TypeScript and REST APIs.",
     tags: ["#TypeScript", "#NextJS", "#React", "#REST API"]
   },
   {
     id: "cake-ordering",
+    image: cakeshop,
     href: "https://github.com/nacodez/ecommerce-production",
     title: "Cake Ordering Platform",
-    description: "Production e-commerce platform built for a real client — Cakes n' Sprinkles. Features product browsing, custom order management, and a complete checkout experience.",
+    description: "A live store built for a real client, Cakes n' Sprinkles: customers browse cakes, place custom orders and check out online. React and JavaScript.",
     tags: ["#React", "#JavaScript", "#E-commerce", "#Client Work"]
   }
 ];
 
-// Navigation links
-export const navigationLinks = [
-  { id: 'experience', label: 'Professional Experience' },
-  { id: 'skills', label: 'Technical Skills' },
-  { id: 'portfolio', label: 'Portfolio Projects' }, 
-  { id: 'contact', label: 'Contact' }
-];
+// Section ids, in page order. Labels come from the nav texts in i18n.
+export const navSections = ["portfolio", "experience", "skills", "contact"];
 
-// Social links
 export const socialLinks = [
-  {
-    href: "https://www.linkedin.com/in/nazik-nassar-514a7baa/",
-    icon: "AiFillLinkedin",
-    label: "LinkedIn"
-  },
-  {
-    href: "https://github.com/Nacodez", 
-    icon: "AiFillGithub",
-    label: "GitHub"
-  }
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/nazik-nassar-514a7baa/" },
+  { id: "github", label: "GitHub", href: "https://github.com/Nacodez" },
 ];
 
-// Personal information
 export const personalInfo = {
   name: "Nazik Nassar",
-  title: "Full-Stack Developer — React, Next.js & Node.js",
-  subtitle: "8 years turning complex problems into clean, scalable products.",
+  email: "naziknassar@gmail.com",
   location: "Dubai, UAE",
-  experience: "8+ Years Experience",
-  description: "Based in Dubai with 8 years of experience across travel, fintech, and e-commerce. Currently building a luxury travel platform used by real customers. I care about the full picture — from the UI a user touches to the API behind it."
+};
+
+// Ids of the CV highlights, in display order. Texts live in i18n under highlights.<id>.
+export const highlightIds = ["years", "loadTime", "isr", "languages", "designSystem", "fullStack"];
+
+// Texts live in i18n under skills.<id>. The first three show in the top row.
+export const skillGroups = [
+  { id: "frontend", image: design, items: frontEndSkills },
+  { id: "backend", image: code, items: backEndSkills },
+  { id: "tools", icon: "🛠️", items: toolsDevOps },
+  { id: "databases", icon: "🗄️", items: databases },
+  { id: "methodologies", icon: "⚡", items: methodologies },
+];
+
+// Labels and placeholders live in i18n under contact.form.<name>.
+export const contactFields = [
+  { name: "name", type: "text", half: true },
+  { name: "email", type: "email", half: true },
+  { name: "subject", type: "text" },
+  { name: "message", type: "textarea" },
+];
+
+// Facts used only for the structured data that search engines read.
+export const profile = {
+  employer: { name: "Westay", url: "https://www.westayuae.com" },
+  university: { name: "University of Bedfordshire", country: "GB" },
+  certification: "Sitecore XM Cloud Developer Certification",
+  address: { city: "Dubai", country: "AE" },
+  knowsAbout: [
+    "React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Sitecore XM Cloud",
+    "MongoDB", "Firebase", "Full-Stack Web Development", "Performance Optimization",
+    "Enterprise Applications",
+  ],
 };
