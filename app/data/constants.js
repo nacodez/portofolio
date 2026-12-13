@@ -6,11 +6,11 @@ import meetingRoom from "../../public/meeting-room.jpg";
 import flightBooking from "../../public/flight-booking.jpg";
 import barakahfi from "../../public/barakahfi.jpg";
 
-export const siteUrl = "https://portfolio.nazikdigital.workers.dev";
+export const siteUrl = "https://nazikdigital.com";
 export const cvFileName = "Nazik_Nassar_CV.pdf";
 
 // Formspree endpoint for the contact form (public by design, it only accepts submissions).
-export const contactFormUrl = "https://formspree.io/f/xnpaqvnw";
+export const contactFormUrl = "https://formspree.io/f/xgaykado";
 
 export const YEARS_EXPERIENCE = 8;
 
@@ -175,7 +175,7 @@ export const socialLinks = [
 
 export const personalInfo = {
   name: "Nazik Nassar",
-  email: "naziknassar@gmail.com",
+  email: "nazik@nazikdigital.com",
   location: "Dubai, UAE",
 };
 
