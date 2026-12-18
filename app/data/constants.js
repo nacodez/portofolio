@@ -150,7 +150,7 @@ export const projectsData = [
   {
     id: "news-aggregator",
     image: meetingRoom,
-    href: "https://github.com/nacodez/news-aggregator",
+    href: "https://github.com/naziknassar/news-aggregator",
     title: "News Aggregator",
     description: "Readers get articles from several news sources in one clean feed, so they do not have to visit each site. Built with Next.js, TypeScript and REST APIs.",
     tags: ["#TypeScript", "#NextJS", "#React", "#REST API"]
@@ -158,7 +158,7 @@ export const projectsData = [
   {
     id: "cake-ordering",
     image: cakeshop,
-    href: "https://github.com/nacodez/ecommerce-production",
+    href: "https://github.com/naziknassar/ecommerce-production",
     title: "Cake Ordering Platform",
     description: "A live store built for a real client, Cakes n' Sprinkles: customers browse cakes, place custom orders and check out online. React and JavaScript.",
     tags: ["#React", "#JavaScript", "#E-commerce", "#Client Work"]
@@ -170,7 +170,7 @@ export const navSections = ["portfolio", "experience", "skills", "contact"];
 
 export const socialLinks = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/nazik-nassar-514a7baa/" },
-  { id: "github", label: "GitHub", href: "https://github.com/Nacodez" },
+  { id: "github", label: "GitHub", href: "https://github.com/naziknassar" },
 ];
 
 export const personalInfo = {
