@@ -23,14 +23,25 @@ const frontEndSkills = [
   "Redux",
   "GraphQL",
   "RTK Query",
+  "React Native",
+  "Zustand / TanStack Query",
   "UI Libraries (Material UI, Fluent UI)",
+  "HTML5 / CSS / SCSS",
   "CSS Frameworks (Tailwind, Bootstrap)",
-  "Testing (Jest)"
+  "i18n (English / Arabic RTL)",
+  "Sitecore XM Cloud (Headless CMS)",
+  "Performance Optimization",
+  "Testing (Jest, React Testing Library, Vitest)"
 ];
 
 const backEndSkills = [
   "Node.js",
+  "Express",
+  "NestJS",
   "RESTful APIs",
+  "WebSockets (Socket.IO)",
+  "API Docs (Swagger / OpenAPI)",
+  "Payments (Braintree)",
   "Firebase / Firestore",
   "JWT Authentication",
   "Next.js API Routes",
@@ -41,9 +52,14 @@ const backEndSkills = [
 const toolsDevOps = [
   "Git & GitHub",
   "CI/CD Pipelines",
+  "GitHub Actions",
+  "Docker",
+  "Monorepos (Turborepo, pnpm)",
   "NPM Package Development",
   "Webpack / Vite",
   "Cloudflare / Vercel / Netlify",
+  "Render",
+  "Sentry",
   "VS Code",
   "Postman"
 ];
@@ -51,6 +67,8 @@ const toolsDevOps = [
 export const databases = [
   "Firebase Firestore",
   "MongoDB",
+  "PostgreSQL (Prisma ORM)",
+  "Redis",
   "MySQL",
   "Database Optimization",
   "Query Performance"
@@ -158,10 +176,10 @@ export const projectsData = [
   {
     id: "cake-ordering",
     image: cakeshop,
-    href: "https://github.com/naziknassar/ecommerce-production",
+    href: "https://cakieez.nazikdigital.com/",
     title: "Cake Ordering Platform",
-    description: "A live store built for a real client, Cakes n' Sprinkles: customers browse cakes, place custom orders and check out online. React and JavaScript.",
-    tags: ["#React", "#JavaScript", "#E-commerce", "#Client Work"]
+    description: "A live store built for a real client, Cakes n' Sprinkles: customers browse cakes, place custom orders and check out online. React on Cloudflare, Node.js and MongoDB API on Render.",
+    tags: ["#React", "#Node.js", "#MongoDB", "#E-commerce", "#Client Work"]
   }
 ];
 
@@ -207,6 +225,7 @@ export const profile = {
   address: { city: "Dubai", country: "AE" },
   knowsAbout: [
     "React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Sitecore XM Cloud",
+    "NestJS", "PostgreSQL", "React Native", "Docker",
     "MongoDB", "Firebase", "Full-Stack Web Development", "Performance Optimization",
     "Enterprise Applications",
   ],
