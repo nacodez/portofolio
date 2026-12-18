@@ -150,6 +150,14 @@ export const projectsData = [
     tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
   },
   {
+    id: "cake-ordering",
+    image: cakeshop,
+    href: "https://cakieez.nazikdigital.com/",
+    title: "Cakieez Cake Shop",
+    description: "A full-stack cake shop: customers browse, filter and sort cakes, add to cart and pay with Stripe Checkout (test mode). Server-side pricing, signed webhooks and JWT auth. React on Cloudflare, Node.js and MongoDB API on Render.",
+    tags: ["#React", "#Node.js", "#MongoDB", "#Stripe", "#Full-Stack"]
+  },
+  {
     id: "flight-booking",
     image: flightBooking,
     href: "https://flight-booking-app.nazikdigital.workers.dev",
@@ -172,14 +180,6 @@ export const projectsData = [
     title: "News Aggregator",
     description: "Readers get articles from several news sources in one clean feed, so they do not have to visit each site. Built with Next.js, TypeScript and REST APIs.",
     tags: ["#TypeScript", "#NextJS", "#React", "#REST API"]
-  },
-  {
-    id: "cake-ordering",
-    image: cakeshop,
-    href: "https://cakieez.nazikdigital.com/",
-    title: "Cake Ordering Platform",
-    description: "A live store built for a real client, Cakes n' Sprinkles: customers browse cakes, place custom orders and check out online. React on Cloudflare, Node.js and MongoDB API on Render.",
-    tags: ["#React", "#Node.js", "#MongoDB", "#E-commerce", "#Client Work"]
   }
 ];
 
