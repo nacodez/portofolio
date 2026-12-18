@@ -10,3 +10,4 @@ export default function AvailabilityBadge({ className = "" }) {
     </p>
   );
 }
+
