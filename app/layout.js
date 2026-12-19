@@ -1,7 +1,8 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
-import { personalInfo, profile, siteUrl, socialLinks } from "./data/constants";
+import { personalInfo, profile, servicesData, siteUrl, socialLinks } from "./data/constants";
 import { t } from "./i18n";
+import { themeInitScript } from "./lib/theme";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -37,6 +38,8 @@ export const metadata = {
     images: [OG_IMAGE],
   },
 };
+
+const serviceTypes = () => servicesData.map(({ id }) => t(`services.items.${id}.title`));
 
 const structuredData = [
   {
@@ -75,12 +78,28 @@ const structuredData = [
     description: t("meta.siteDescription"),
     author: { "@type": "Person", name: personalInfo.name },
   },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: t("meta.siteName"),
+    url: siteUrl,
+    description: t("meta.siteDescription"),
+    founder: { "@type": "Person", name: personalInfo.name },
+    areaServed: [{ "@type": "Country", name: "United Arab Emirates" }, "Worldwide"],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.address.city,
+      addressCountry: profile.address.country,
+    },
+    knowsAbout: serviceTypes(),
+  },
 ];
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {structuredData.map((data) => (
           <script
             key={data["@type"]}
@@ -89,7 +108,7 @@ export default function RootLayout({ children }) {
           />
         ))}
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={`${inter.className} bg-white text-black dark:bg-gray-900 dark:text-white`}>{children}</body>
     </html>
   );
 }

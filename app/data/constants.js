@@ -12,7 +12,7 @@ export const cvFileName = "Nazik_Nassar_CV.pdf";
 // Formspree endpoint for the contact form (public by design, it only accepts submissions).
 export const contactFormUrl = "https://formspree.io/f/xgaykado";
 
-export const YEARS_EXPERIENCE = 8;
+export const YEARS_EXPERIENCE = 9;
 
 // Skills data
 const frontEndSkills = [
@@ -41,11 +41,10 @@ const backEndSkills = [
   "RESTful APIs",
   "WebSockets (Socket.IO)",
   "API Docs (Swagger / OpenAPI)",
-  "Payments (Braintree)",
+  "Payments (Stripe)",
   "Firebase / Firestore",
   "JWT Authentication",
   "Next.js API Routes",
-  "RTK Query",
   "API Integration"
 ];
 
@@ -57,7 +56,7 @@ const toolsDevOps = [
   "Monorepos (Turborepo, pnpm)",
   "NPM Package Development",
   "Webpack / Vite",
-  "Cloudflare / Vercel / Netlify",
+  "Cloudflare / Netlify",
   "Render",
   "Sentry",
   "VS Code",
@@ -139,14 +138,16 @@ export const experienceData = [
   }
 ];
 
-// Project data
+// Project data. problem / built / result are shown on each card, so they must stay factual.
 export const projectsData = [
   {
     id: "barakahfi",
     image: barakahfi,
     href: "https://barakahfi.nazikdigital.com/",
     title: "BarakahFi",
-    description: "Built solo, end to end, so people can screen stocks for Sharia compliance, work out zakat and track budgets in one place, with live market prices. NestJS API, PostgreSQL, Docker and CI, deployed on Render and Cloudflare.",
+    problem: "Muslim investors had no single place to check a stock for Sharia compliance, work out zakat and manage a budget.",
+    built: "A full product built solo: Sharia stock screening, a zakat calculator, budgets and live market prices. NestJS API, PostgreSQL, Docker and CI.",
+    result: "Live in production on Render and Cloudflare, with an automated CI pipeline.",
     tags: ["#NextJS", "#NestJS", "#TypeScript", "#PostgreSQL"]
   },
   {
@@ -154,7 +155,9 @@ export const projectsData = [
     image: cakeshop,
     href: "https://cakieez.nazikdigital.com/",
     title: "Cakieez Cake Shop",
-    description: "A full-stack cake shop: customers browse, filter and sort cakes, add to cart and pay with Stripe Checkout (test mode). Server-side pricing, signed webhooks and JWT auth. React on Cloudflare, Node.js and MongoDB API on Render.",
+    problem: "A small cake shop needed online orders and card payments, without trusting the browser with prices.",
+    built: "Browse, filter and sort, cart, customer accounts, an admin area and Stripe Checkout in test mode. Prices come from the database and payments are confirmed by a signed webhook.",
+    result: "The product list loads 2.6 KB instead of 48.9 MB, and each photo shrinks from 1.49 MB to 24 KB.",
     tags: ["#React", "#Node.js", "#MongoDB", "#Stripe", "#Full-Stack"]
   },
   {
@@ -162,7 +165,9 @@ export const projectsData = [
     image: flightBooking,
     href: "https://flight-booking-app.nazikdigital.workers.dev",
     title: "SkyBook Flight Booking Platform",
-    description: "A full booking flow on real airline data from the Duffel API sandbox: search, seat selection, multi-passenger bookings and a PDF e-ticket. The same backend powers live bookings for carriers like Emirates, Etihad and flydubai. React, TypeScript, Node.js and Express.",
+    problem: "Travellers want to search flights, choose seats and get a ticket in one smooth flow.",
+    built: "Search, seat selection, multi-passenger bookings and a PDF e-ticket on real airline data from the Duffel API sandbox. React, TypeScript, Node.js and Express.",
+    result: "Runs on the same booking API that powers live bookings for carriers like Emirates, Etihad and flydubai.",
     tags: ["#React", "#TypeScript", "#Node.js", "#Duffel API", "#Full-Stack"]
   },
   {
@@ -170,7 +175,9 @@ export const projectsData = [
     image: booking,
     href: "https://bookingsuite.netlify.app/",
     title: "Hotel Booking App",
-    description: "Guests see live room availability and prices that change with their dates, then sign in securely and manage their bookings in one flow. Built with React and Firebase.",
+    problem: "Guests need to see which rooms are free for their dates and manage bookings without calling the hotel.",
+    built: "Live room availability and prices that change with the dates, secure sign-in and a page to manage bookings. React and Firebase.",
+    result: "A complete flow from search to a managed reservation, live on Netlify.",
     tags: ["#React", "#JavaScript", "#Firebase", "#Booking"]
   },
   {
@@ -178,13 +185,25 @@ export const projectsData = [
     image: meetingRoom,
     href: "https://github.com/naziknassar/news-aggregator",
     title: "News Aggregator",
-    description: "Readers get articles from several news sources in one clean feed, so they do not have to visit each site. Built with Next.js, TypeScript and REST APIs.",
+    problem: "Readers have to visit several news sites to follow one story.",
+    built: "One clean feed that pulls articles from several news sources. Next.js, TypeScript and REST APIs.",
+    result: "Open source on GitHub, so the code can be reviewed.",
     tags: ["#TypeScript", "#NextJS", "#React", "#REST API"]
   }
 ];
 
+// Services shown in "Work with me". Texts live in i18n under services.items.<id>.
+// priceFrom is a starting price in PRICE_CURRENCY; null means "custom quote". Set your own prices here.
+export const PRICE_CURRENCY = "USD";
+export const servicesData = [
+  { id: "website", priceFrom: 500 },
+  { id: "shop", priceFrom: 1200 },
+  { id: "rescue", priceFrom: 250 },
+  { id: "custom", priceFrom: null },
+];
+
 // Section ids, in page order. Labels come from the nav texts in i18n.
-export const navSections = ["portfolio", "experience", "skills", "contact"];
+export const navSections = ["portfolio", "services", "experience", "skills", "contact"];
 
 export const socialLinks = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/nazik-nassar-514a7baa/" },

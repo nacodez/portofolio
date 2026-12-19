@@ -1,7 +1,7 @@
-import { BsFillMoonStarsFill } from "react-icons/bs";
 import { navSections } from "../../data/constants";
 import { t } from "../../i18n";
 import AvailabilityBadge from "../common/AvailabilityBadge";
+import ThemeToggle from "../common/ThemeToggle";
 
 export default function Header({ darkMode, onToggleDarkMode }) {
   return (
@@ -30,13 +30,7 @@ export default function Header({ darkMode, onToggleDarkMode }) {
           </a>
         </li>
         <li>
-          <button
-            type="button"
-            onClick={onToggleDarkMode}
-            aria-label={t(darkMode ? "nav.toLightMode" : "nav.toDarkMode")}
-          >
-            <BsFillMoonStarsFill className="text-2xl dark:text-white" />
-          </button>
+          <ThemeToggle darkMode={darkMode} onToggle={onToggleDarkMode} />
         </li>
       </ul>
     </nav>

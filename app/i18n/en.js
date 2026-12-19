@@ -1,52 +1,54 @@
 // All text shown on the site. Components read it through t() in ./index.js.
 const en = {
   meta: {
-    title: "Nazik Nassar | Senior Software Engineer in Dubai (React & Next.js)",
-    shortTitle: "Nazik Nassar | Senior Software Engineer in Dubai",
+    title: "Nazik Nassar | Freelance React & Next.js Developer, Dubai",
+    shortTitle: "Nazik Nassar | React & Next.js Developer in Dubai",
     description:
-      "Senior Software Engineer based in Dubai with 8+ years building enterprise web applications. Expert in React, Next.js and TypeScript, with full-stack work in Node.js and NestJS. Available for freelance and full-time roles in UAE.",
+      "Senior React, Next.js and TypeScript developer in Dubai with 9+ years' experience. Available for freelance websites, online shops and Stripe payments.",
     shortDescription:
-      "Senior Software Engineer with 8+ years building enterprise web apps. React, Next.js, TypeScript, Node.js. Based in Dubai, UAE.",
-    siteName: "Nazik Nassar Portfolio",
-    siteDescription: "Portfolio of Nazik Nassar, Senior Software Engineer based in Dubai.",
-    imageAlt: "Nazik Nassar, Senior Software Engineer in Dubai",
+      "Senior React and Next.js developer in Dubai, 9+ years' experience. Freelance websites, online shops and web apps.",
+    siteName: "NazikDigital",
+    siteDescription: "Freelance web development by Nazik Nassar in Dubai: websites, online shops and web apps.",
+    imageAlt: "Nazik Nassar, React and Next.js developer in Dubai",
     jobTitle: "Senior Software Engineer",
     personDescription:
-      "Senior Software Engineer with 8+ years building enterprise web applications using React, Next.js, TypeScript and Node.js.",
+      "Senior Software Engineer with 9+ years building web applications with React, Next.js, TypeScript and Node.js. Available for freelance projects in Dubai and remotely.",
     keywords: [
-      "Full Stack Developer Dubai",
-      "React Developer Dubai",
-      "Next.js Developer UAE",
-      "Senior Frontend Developer Dubai",
-      "TypeScript Developer Dubai",
-      "Node.js Developer UAE",
       "Freelance Web Developer Dubai",
-      "Hire Developer Dubai",
+      "React Developer Dubai",
+      "Next.js Developer Dubai",
+      "Hire React Developer UAE",
+      "E-commerce Developer Dubai",
+      "Stripe Integration Developer",
+      "TypeScript Developer Dubai",
+      "Full Stack Developer Dubai",
+      "Node.js Developer UAE",
+      "NazikDigital",
       "Nazik Nassar",
-      "Web Application Developer",
-      "JavaScript Engineer Dubai",
-      "Sitecore Developer",
     ],
   },
 
-  availability: "Open to senior roles in Dubai or remote",
+  availability: "Available for freelance projects and senior roles",
 
   nav: {
     brand: "NazikDigital",
     portfolio: "Projects",
+    services: "Hire me",
     experience: "Experience",
     skills: "Skills",
     contact: "Contact",
-    toLightMode: "Switch to light mode",
-    toDarkMode: "Switch to dark mode",
+    darkMode: "Dark mode",
+    light: "Light",
+    dark: "Dark",
   },
 
   hero: {
-    title: "Senior Software Engineer",
-    stack: "React, Next.js and TypeScript",
-    subtitle: "Turning complex problems into clean, scalable products.",
+    title: "Senior React & Next.js Developer",
+    stack: "Freelance websites, online shops and web apps",
+    subtitle: "I build fast, reliable websites and web apps for businesses in Dubai and beyond.",
     description:
-      "Based in Dubai, building web apps across travel, fintech and e-commerce. Currently working on a luxury travel platform used by real customers. I care about the full picture, from the UI to the API.",
+      "{years}+ years across travel, fintech and e-commerce, currently on a luxury travel platform used by real customers. I handle the full picture, from the screen to the API and the payments.",
+    hireMe: "Hire me",
     viewProjects: "View Projects",
     downloadCv: "Download CV",
   },
@@ -83,15 +85,52 @@ const en = {
   },
 
   portfolio: {
-    title: "Portfolio",
-    subtitle:
-      "A collection of web applications showcasing modern development practices, full-stack capabilities, and user-centered design. Each project demonstrates different aspects of web development from booking systems to e-commerce solutions.",
+    title: "Selected work",
+    subtitle: "Each project shows the problem it solves, what I built and the result.",
+    labels: {
+      problem: "The problem",
+      built: "What I built",
+      result: "Result",
+    },
+  },
+
+  services: {
+    title: "Work with me",
+    subtitle: "Clear scope, a fixed quote before work starts, and one person responsible from design to launch.",
+    from: "From {price}",
+    custom: "Custom quote",
+    cta: "Get a quote",
+    ctaFor: "Get a quote for {service}",
+    note: "Starting prices in US dollars. Final price depends on the scope we agree.",
+    items: {
+      website: {
+        title: "Business website",
+        time: "1 to 2 weeks",
+        description: "A fast, mobile-friendly Next.js site of up to 5 pages, with SEO basics and a contact form.",
+      },
+      shop: {
+        title: "Online shop with Stripe",
+        time: "3 to 4 weeks",
+        description:
+          "Product catalogue, cart, customer accounts, an admin area and secure card payments, like the Cakieez shop above.",
+      },
+      rescue: {
+        title: "React app rescue",
+        time: "3 to 5 days",
+        description: "A code review and fixes for a React app that is slow, buggy or hard to change.",
+      },
+      custom: {
+        title: "Custom web app",
+        time: "Quote after a free call",
+        description: "Dashboards, booking systems and API work. We agree the scope and price after a short call.",
+      },
+    },
   },
 
   experience: {
     title: "Professional Experience",
     subtitle:
-      "{years} years of progressive experience building enterprise and consumer products across travel, fintech, and e-commerce.",
+      "{years}+ years of experience building enterprise and consumer products across travel, fintech, and e-commerce.",
     current: "Current",
   },
 
@@ -153,7 +192,7 @@ const en = {
   footer: {
     quickLinks: "Quick Links",
     getInTouch: "Get In Touch",
-    tagline: "Open to new opportunities and collaborations",
+    tagline: "Available for freelance projects and new roles",
     copyright: "© {year} {name}. Built with Next.js & Tailwind CSS",
   },
 };
