@@ -5,7 +5,7 @@ import SocialLinks from "../common/SocialLinks";
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white py-12">
-      <div className="max-w-6xl mx-auto px-10 md:px-20 lg:px-40">
+      <div className="max-w-6xl mx-auto px-5 md:px-20 lg:px-40">
         <div className="grid md:grid-cols-2 gap-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-semibold mb-4">{t("footer.quickLinks")}</h3>

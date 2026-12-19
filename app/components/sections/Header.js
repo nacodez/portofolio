@@ -5,7 +5,7 @@ import ThemeToggle from "../common/ThemeToggle";
 
 export default function Header({ darkMode, onToggleDarkMode }) {
   return (
-    <nav className="lg:sticky lg:top-0 z-50 -mx-10 md:-mx-20 lg:-mx-40 px-10 md:px-20 lg:px-40 py-6 flex items-center justify-between bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-transparent lg:border-gray-100 dark:lg:border-gray-800">
+    <nav className="lg:sticky lg:top-0 z-50 -mx-5 md:-mx-20 lg:-mx-40 px-5 md:px-20 lg:px-40 py-6 flex items-center justify-between bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-transparent lg:border-gray-100 dark:lg:border-gray-800">
       <div className="flex items-center gap-4">
         <p className="text-xl dark:text-white">{t("nav.brand")}</p>
         <AvailabilityBadge className="hidden xl:inline-flex" />
